@@ -23,6 +23,7 @@ export type Database = {
           target_user_id: string | null
           timestamp: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_user_id: string
@@ -53,6 +54,7 @@ export type Database = {
           percentage_used: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alert_sent_at?: string
           alert_type: string
@@ -88,6 +90,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allocated: number
           category: string
@@ -119,6 +122,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -150,6 +154,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -183,6 +188,7 @@ export type Database = {
           redeemed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           promo_code_id: string
@@ -223,6 +229,7 @@ export type Database = {
           subscription_tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_name?: string | null
           code: string
@@ -268,6 +275,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -302,6 +310,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -347,6 +356,7 @@ export type Database = {
           status: string
           stripe_invoice_id: string
         }
+        ComputedFields: never
         Insert: {
           commission_amount: number
           commission_percent: number
@@ -390,6 +400,7 @@ export type Database = {
           reward_days: number | null
           reward_description: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -419,6 +430,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_amount?: number
@@ -451,6 +463,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -480,10 +493,11 @@ export type Database = {
           event_type: string
           id: string
           processed: boolean
-          raw_event: Json
+          raw_event: NonNullable<Json>
           status: string | null
           subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -492,7 +506,7 @@ export type Database = {
           event_type: string
           id?: string
           processed?: boolean
-          raw_event: Json
+          raw_event: NonNullable<Json>
           status?: string | null
           subscription_id?: string | null
         }
@@ -504,7 +518,7 @@ export type Database = {
           event_type?: string
           id?: string
           processed?: boolean
-          raw_event?: Json
+          raw_event?: NonNullable<Json>
           status?: string | null
           subscription_id?: string | null
         }
@@ -525,6 +539,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string
@@ -570,6 +585,7 @@ export type Database = {
           user_email: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -612,6 +628,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -643,6 +660,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -669,6 +687,7 @@ export type Database = {
           referrer_user_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_amount?: number | null
           commission_percent?: number | null
@@ -693,7 +712,7 @@ export type Database = {
     Functions: {
       generate_referral_code: { Args: { uid: string }; Returns: string }
       get_referral_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           rank: number
@@ -729,12 +748,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -758,11 +777,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -783,11 +802,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -808,11 +827,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -825,11 +844,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
